@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relais – L’IA qui fait vos corvées récurrentes</title>
+<style>
+:root{--bg:#f3f6f5;--surface:#fff;--ink:#0e3b43;--muted:#4d6a6e;--line:#d3dedc;--accent:#f2b632;--on-accent:#0e3b43;--deep:#0e3b43;--on-deep:#f3f6f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b2226;--surface:#12333a;--ink:#e9f1ef;--muted:#9fb7b8;--line:#244850;--deep:#06161a;--on-deep:#e9f1ef}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b2226;--surface:#12333a;--ink:#e9f1ef;--muted:#9fb7b8;--line:#244850;--deep:#06161a;--on-deep:#e9f1ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.12;margin:0;font-weight:700;letter-spacing:-.01em}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:700 24px Georgia,serif;text-decoration:none}
+.logo i{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:50%;margin-left:3px}
+nav div{display:flex;gap:22px;align-items:center}
+nav a:not(.btn){text-decoration:none;font-size:15px;color:var(--muted)}
+nav a:not(.btn):hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;padding:12px 22px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{padding:8px 16px;font-size:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:72px 0 80px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:30em;margin:22px 0 28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--muted);font-size:14px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 18px 40px -24px rgba(14,59,67,.45)}
+.rev{font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.rev b{display:block;margin-bottom:2px}.stars{color:var(--accent);letter-spacing:2px}
+.rep{font-size:15px;min-height:128px}
+.rep .tag{display:inline-block;font-size:13px;background:var(--deep);color:var(--on-deep);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:text-bottom;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+.demo .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{font:inherit;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+section{padding:72px 0}
+.band{background:var(--deep);color:var(--on-deep)}
+.band .muted{color:#a9c3c3}
+h2{font-size:clamp(28px,4vw,40px);max-width:18em}
+.sub{color:var(--muted);max-width:36em;margin:14px 0 40px}
+.band .sub{color:#a9c3c3}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.prod{padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prod:nth-child(2n){border-right:0}.prod:nth-child(n+3){border-bottom:0}
+.prod h3{font-size:23px;margin-bottom:8px}
+.prod p{margin:0 0 14px;color:var(--muted);font-size:16px}
+.prod ul{margin:0;padding-left:18px;font-size:15px}
+.prod li{margin:4px 0}
+.prod .for{font-size:14px;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.steps div{border-top:3px solid var(--accent);padding-top:16px}
+.steps div:before{counter-increment:s;content:counter(s);font:700 30px Georgia,serif;color:var(--accent)}
+.steps h3{font-size:21px;margin:6px 0 8px}.steps p{margin:0;color:#a9c3c3;font-size:16px}
+.tog{display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;padding:3px;margin-bottom:26px}
+.tog button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.price{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.pc.hot{border:2px solid var(--accent)}
+.pc h3{font-size:19px}.pc .amt{font:700 34px Georgia,serif;margin:14px 0 2px}.pc .amt small{font:400 14px system-ui;color:var(--muted)}
+.pc ul{list-style:none;padding:0;margin:14px 0 20px;font-size:15px;color:var(--muted);flex:1}.pc li{margin:6px 0}
+.pc .btn{text-align:center}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quotes blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;font-size:16px}
+.quotes cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted)}
+.cta{text-align:center}.cta h2{margin:0 auto}.cta .sub{margin:14px auto 28px}
+.cta form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta input{font:inherit;padding:12px 16px;border-radius:8px;border:1px solid transparent;min-width:260px;max-width:100%}
+.ok{margin-top:16px;font-weight:600;min-height:1.6em}
+footer{padding:36px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.hero,.steps,.quotes{grid-template-columns:1fr}.price{grid-template-columns:1fr 1fr}.prods{grid-template-columns:1fr}.prod{border-right:0!important;border-bottom:1px solid var(--line)!important}.prod:last-child{border-bottom:0!important}nav div a:not(.btn){display:none}.hero{padding:44px 0 56px}}
+@media (max-width:520px){.price{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+<a class="logo" href="#top">Relais<i></i></a>
+<div><a href="#outils">Outils</a><a href="#methode">Méthode</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a class="btn sm" href="#essai">Essai gratuit</a></div>
+</nav></div></header>
+
+<main id="top">
+<div class="w hero">
+<div>
+<h1>Les corvées qui reviennent chaque semaine, faites avant que vous y pensiez.</h1>
+<p class="lead">Relais rédige vos réponses aux avis, décline vos contenus, prépare vos appels d’offres et surveille vos concurrents. Vous validez en quelques secondes.</p>
+<div class="acts"><a class="btn" href="#essai">Essayer 14 jours gratuitement</a><a class="btn ghost" href="#outils">Voir les 4 outils</a></div>
+<small>Sans carte bancaire. Résiliable en un clic.</small>
+</div>
+<div class="demo" aria-live="polite">
+<div class="chips" role="group" aria-label="Choisir un exemple">
+<button aria-pressed="true" data-i="0">Avis positif</button><button aria-pressed="false" data-i="1">Avis négatif</button>
+</div>
+<div class="rev"><span class="stars" id="st">★★★★★</span><b id="rn">Camille R.</b><span id="rt"></span></div>
+<div class="rep"><span class="tag">Réponse proposée par Relais</span><div><span id="out"></span><span class="caret"></span></div></div>
+<div class="row"><button class="btn sm" id="val">Publier</button><button class="btn sm ghost" id="reg">Reformuler</button></div>
+</div>
+</div>
+
+<section class="band" id="methode"><div class="w">
+<h2>Un résultat prêt à valider, pas un outil de plus à apprendre.</h2>
+<p class="sub">Relais se branche sur ce que vous utilisez déjà. Vous n’avez rien à copier-coller dans un autre outil.</p>
+<div class="steps">
+<div><h3>Vous connectez</h3><p>Google Business, votre messagerie, vos dossiers ou la liste de vos concurrents. Dix minutes suffisent.</p></div>
+<div><h3>Relais apprend votre contexte</h3><p>Votre ton, votre secteur, vos réponses passées. Chaque résultat sonne comme vous, pas comme un robot.</p></div>
+<div><h3>Vous validez</h3><p>Un clic pour publier, ou le mode automatique pour les cas simples. Les cas sensibles vous sont toujours signalés.</p></div>
+</div>
+</div></section>
+
+<section id="outils"><div class="w">
+<h2>Quatre outils, chacun sur une tâche précise.</h2>
+<p class="sub">Prenez celui dont vous avez besoin aujourd’hui. Ajoutez les autres plus tard.</p>
+<div class="prods">
+<article class="prod"><h3>Avis Google</h3><p>Chaque nouvel avis reçoit une réponse sur mesure, dans le ton de votre établissement.</p><ul><li>Remerciements et excuses adaptés à chaque cas</li><li>Alerte humaine pour les plaintes graves</li><li>Suivi de votre note moyenne</li></ul><div class="for">Pour restaurants, hôtels, garages, cabinets et salons.</div></article>
+<article class="prod"><h3>Contenu</h3><p>Un webinaire ou un podcast devient des posts LinkedIn, une newsletter et des extraits à publier.</p><ul><li>Transcription et repérage des meilleurs passages</li><li>Votre voix conservée d’un texte à l’autre</li><li>Planning de publication intégré</li></ul><div class="for">Pour coachs, consultants, podcasteurs et équipes marketing.</div></article>
+<article class="prod"><h3>Appels d’offres</h3><p>Le cahier des charges est analysé, la réponse pré-rédigée, la conformité vérifiée.</p><ul><li>Extraction des exigences et checklist de conformité</li><li>Réponses puisées dans vos références passées</li><li>Détection des pièces oubliées avant l’envoi</li></ul><div class="for">Pour PME du BTP, du conseil, de l’informatique et des services.</div></article>
+<article class="prod"><h3>Veille concurrentielle</h3><p>Prix, pages, offres et nouveautés de vos concurrents, résumés chaque lundi matin.</p><ul><li>Suivi des changements qui comptent vraiment</li><li>Trois pistes de réaction pour chaque alerte</li><li>Résumé hebdomadaire de deux minutes de lecture</li></ul><div class="for">Pour e-commerçants, agences et commerces avec concurrents identifiés.</div></article>
+</div>
+</div></section>
+
+<section id="tarifs" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="w">
+<h2>Un prix par outil, toujours inférieur à ce qu’il vous fait gagner.</h2>
+<p class="sub">Aucun engagement. Changez ou arrêtez un outil quand vous voulez.</p>
+<div class="tog" role="group" aria-label="Périodicité"><button aria-pressed="true" data-p="m">Mensuel</button><button aria-pressed="false" data-p="a">Annuel (−20 %)</button></div>
+<div class="price">
+<div class="pc"><h3>Avis Google</h3><div class="amt"><span data-b="29">29</span> €<small> /mois</small></div><ul><li>1 établissement</li><li>Réponses illimitées</li><li>Ton personnalisé</li></ul><a class="btn" href="#essai">Choisir</a></div>
+<div class="pc"><h3>Contenu</h3><div class="amt"><span data-b="49">49</span> €<small> /mois</small></div><ul><li>10 heures traitées</li><li>Posts, newsletter, extraits</li><li>Planification incluse</li></ul><a class="btn" href="#essai">Choisir</a></div>
+<div class="pc"><h3>Veille</h3><div class="amt"><span data-b="79">79</span> €<small> /mois</small></div><ul><li>Jusqu’à 10 concurrents</li><li>Résumé chaque semaine</li><li>Pistes de réaction</li></ul><a class="btn" href="#essai">Choisir</a></div>
+<div class="pc hot"><h3>Appels d’offres</h3><div class="amt"><span data-b="249">249</span> €<small> /mois</small></div><ul><li>Jusqu’à 5 dossiers par mois</li><li>Base de connaissances</li><li>Checklist de conformité</li></ul><a class="btn" href="#essai">Choisir</a></div>
+</div>
+<p class="note">Prix indicatifs hors taxes. Remise de 30 % dès le deuxième outil.</p>
+</div></section>
+
+<section><div class="w">
+<h2>Ce qu’en disent les premiers utilisateurs.</h2>
+<p class="sub">Témoignages fictifs à remplacer par vos vrais retours clients avant publication.</p>
+<div class="quotes">
+<blockquote>On répond maintenant à tous les avis, y compris le dimanche soir. Notre note est passée de 4,2 à 4,6 en trois mois.<cite>Nadia, restauratrice à Marseille</cite></blockquote>
+<blockquote>Un dossier d’appel d’offres me prenait trois jours. Aujourd’hui, je relis et j’ajuste en une demi-journée.<cite>Thomas, gérant d’une entreprise du BTP</cite></blockquote>
+<blockquote>Mon épisode du mardi devient cinq posts et une newsletter. Et ça ressemble vraiment à ma façon d’écrire.<cite>Julie, consultante indépendante</cite></blockquote>
+</div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="w">
+<h2 style="margin-bottom:28px">Questions fréquentes</h2>
+<details><summary>Les réponses sont-elles publiées sans que je les voie ?</summary><p>Non, sauf si vous activez le mode automatique. Par défaut, rien ne part sans votre validation, et les cas sensibles vous sont toujours signalés.</p></details>
+<details><summary>Comment Relais apprend-il mon ton ?</summary><p>À partir de quelques exemples de vos textes ou de vos réponses passées. Vous pouvez corriger le résultat, et l’outil s’en souvient.</p></details>
+<details><summary>Que devient la confidentialité de mes données ?</summary><p>Vos documents et vos accès restent à vous. Ils servent uniquement à produire vos résultats et ne sont jamais partagés avec d’autres clients. Hébergement en Europe, conforme au RGPD.</p></details>
+<details><summary>Puis-je essayer sans engagement ?</summary><p>Oui. L’essai dure 14 jours, sans carte bancaire, et vous pouvez résilier à tout moment depuis votre compte.</p></details>
+<details><summary>Un outil peut-il se tromper ?</summary><p>Oui, comme tout rédacteur. C’est pourquoi un humain reste dans la boucle, surtout pour les appels d’offres, où chaque dossier est relu avant l’envoi.</p></details>
+</div></section>
+
+<section class="band cta" id="essai"><div class="w">
+<h2>Gagnez vos premières heures dès cette semaine.</h2>
+<p class="sub">Laissez votre email. Nous vous envoyons un accès d’essai de 14 jours.</p>
+<form id="f"><input type="email" id="em" placeholder="vous@entreprise.fr" aria-label="Adresse email" required><button class="btn" type="submit">Démarrer l’essai</button></form>
+<div class="ok" id="ok" role="status"></div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Relais. Tous droits réservés.</span><span>Mentions légales · Confidentialité · Contact</span></div></footer>
+
+<script>
+(function(){
+var D=[{s:"★★★★★",n:"Camille R.",t:"Super soirée, service impeccable et le risotto était incroyable. On reviendra !",r:"Merci Camille pour ce joli message ! Toute l’équipe sera ravie de savoir que le risotto vous a plu. Nous serons heureux de vous accueillir de nouveau très bientôt."},
+{s:"★★☆☆☆",n:"Marc D.",t:"Une heure d’attente avant d’être servis, et un plat arrivé froid.",r:"Bonjour Marc, nous sommes sincèrement désolés pour cette attente et ce plat froid, ce n’est pas le niveau que nous visons. Pourriez-vous nous écrire à contact@exemple.fr afin que nous puissions corriger cela avec vous ?"}];
+var i=0,timer,out=document.getElementById("out");
+function type(){clearInterval(timer);var t=D[i].r,k=0;out.textContent="";
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){out.textContent=t;return}
+timer=setInterval(function(){k+=2;out.textContent=t.slice(0,k);if(k>=t.length)clearInterval(timer)},28)}
+function show(n){i=n;document.getElementById("st").textContent=D[n].s;document.getElementById("rn").textContent=D[n].n;document.getElementById("rt").textContent=D[n].t;
+document.querySelectorAll(".chips button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.i===n))});type()}
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){show(+b.dataset.i)}});
+document.getElementById("reg").onclick=type;
+document.getElementById("val").onclick=function(){clearInterval(timer);out.textContent=D[i].r+" ✓ Publiée"};
+show(0);
+document.querySelectorAll(".tog button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll(".tog button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+document.querySelectorAll("[data-b]").forEach(function(s){var v=+s.dataset.b;s.textContent=b.dataset.p==="a"?Math.round(v*.8):v})}});
+document.getElementById("f").onsubmit=function(e){e.preventDefault();document.getElementById("ok").textContent="Merci ! Votre demande est bien enregistrée (démonstration : aucun email n’est réellement envoyé).";document.getElementById("em").value=""};
+})();
+</script>
+</body>
+</html>
